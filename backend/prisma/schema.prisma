@@ -15,9 +15,22 @@ datasource db {
 }
 model user{
   id Int @id @default(autoincrement())
-  username String @unique
+  username String?
   email String @unique
-  password String
+  password String?
+  googleId String? @unique
+  image String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  posts post[]
+}
+model post{
+  id Int @id @default(autoincrement())
+  title String
+  content String
+  image String?
+  author user @relation(fields: [authorId],references: [id])
+  authorId Int
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
